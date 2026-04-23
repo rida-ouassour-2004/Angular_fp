@@ -1,0 +1,33 @@
+<table class="table">
+    <thead>
+        <tr>
+           <th>ID</th> <th>name</th><th>prix</th><th>quantite</th>
+        </tr>
+
+    </thead>
+
+
+@if(products){
+    <tbody>
+      <tr *ngFor="let p of  products ">
+        <td>{{p.id}}</td>
+            <td>{{p.name}}</td>
+            <td>{{p.prix}}</td>
+             
+            <td>
+                 @if(p.quantite){
+                <i class="bi bi-check-circle"></i>}@else{
+                    <i class="bi bi-circle"></i>
+                }
+            </td>
+            <td>
+                <button (click)="handleDelete(p)" class="btn btn-outline-danger">
+                 <i class="bi bi-trash"></i>
+                </button>
+            </td>
+        </tr>
+    </tbody>
+}
+    
+
+</table>
